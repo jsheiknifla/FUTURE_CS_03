@@ -1,0 +1,68 @@
+{
+  "info": {
+    "name": "SaaS Demo API Security Testing",
+    "description": "Collection used for testing BOLA and data exposure vulnerabilities.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login to get JWT",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"testuser\",\n    \"password\": \"P@ssw0rd123\"\n}"
+            },
+            "url": {
+              "raw": "https://api.saas-demo.local/v1/auth/login",
+              "protocol": "https",
+              "host": ["api", "saas-demo", "local"],
+              "path": ["v1", "auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Data (BOLA Testing)",
+      "item": [
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "url": {
+              "raw": "https://api.saas-demo.local/v1/users/1001",
+              "protocol": "https",
+              "host": ["api", "saas-demo", "local"],
+              "path": ["v1", "users", "1001"]
+            }
+          }
+        },
+        {
+          "name": "Get Other User Profile (BOLA)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+            ],
+            "url": {
+              "raw": "https://api.saas-demo.local/v1/users/10042",
+              "protocol": "https",
+              "host": ["api", "saas-demo", "local"],
+              "path": ["v1", "users", "10042"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
